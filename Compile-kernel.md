@@ -1,5 +1,5 @@
 ```
-apt-get install build-essential fakeroot devscripts
+apt-get install build-essential fakeroot devscripts libelf-dev
 wget https://github.com/multipath-tcp/mptcp/archive/mptcp_v0.94.zip
 unzip mptcp_v0.94.zip
 cd mptcp-mptcp_v0.94
