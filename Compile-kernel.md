@@ -1,9 +1,11 @@
 ```
 apt-get install build-essential fakeroot devscripts libelf-dev
-wget https://github.com/multipath-tcp/mptcp/archive/mptcp_v0.94.zip
-unzip mptcp_v0.94.zip
-cd mptcp-mptcp_v0.94
-wget https://www.openmptcprouter.com/kernel/config-4.14-mptcp
-mv config-4.14-mptcp .config
-fakeroot make-kpkg --initrd --append-to-version=-mptcp kernel-image kernel-headers -j2
+wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.4.65.tar.xz
+tar xvf linux-5.4.65.tar.xz
+cd linux-5.4.65
+wget https://github.com/Ysurac/openmptcprouter/raw/develop/root/target/linux/generic/hack-5.4/690-mptcp_trunk.patch
+patch -p1 < 690-mptcp_trunk.patch
+wget https://www.openmptcprouter.com/kernel/config-5.4-mptcp
+mv config-5.4-mptcp .config
+fakeroot make-kpkg --initrd --append-to-version=-mptcp kernel-image kernel-headers kernel-source -j2
 ```
