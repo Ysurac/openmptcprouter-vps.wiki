@@ -7,5 +7,7 @@ wget https://github.com/Ysurac/openmptcprouter/raw/develop/root/target/linux/gen
 patch -p1 < 690-mptcp_trunk.patch
 wget https://www.openmptcprouter.com/kernel/config-5.4-mptcp
 mv config-5.4-mptcp .config
-fakeroot make-kpkg --initrd --append-to-version=-mptcp kernel-image kernel-headers kernel-source -j2
+
+#fakeroot make-kpkg --initrd --append-to-version=-mptcp kernel-image kernel-headers kernel-source -j2
+make deb-pkg -j2 LOCALVERSION=-mptcp KDEB_PKGVERSION=$(make kernelversion)-1.9
 ```
