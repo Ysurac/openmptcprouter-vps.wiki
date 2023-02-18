@@ -1,5 +1,5 @@
 ```
-apt-get install build-essential fakeroot devscripts libelf-dev
+apt-get install build-essential fakeroot devscripts libelf-dev bison flex
 wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.4.65.tar.xz
 tar xvf linux-5.4.65.tar.xz
 cd linux-5.4.65
